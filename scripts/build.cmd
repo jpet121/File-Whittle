@@ -11,7 +11,7 @@ env\Scripts\python.exe -m pip install --disable-pip-version-check --no-cache-dir
 if errorlevel 1 exit /b 2
 env\Scripts\python.exe -m PyInstaller --noconfirm --clean --windowed --onedir --name "File Whittle" file_whittle.py
 if errorlevel 1 exit /b 3
-copy Quickstart.txt "dist\File Whittle"
+copy docs\Quickstart.txt "dist\File Whittle"
 if errorlevel 1 exit /b 4
 env\Scripts\python.exe -c "import shutil;shutil.make_archive('File Whittle-Windows-x64','zip','dist','File Whittle')"
 exit /b %errorlevel%

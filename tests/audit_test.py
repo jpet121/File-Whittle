@@ -14,7 +14,7 @@ def main():
     project = Path(__file__).resolve().parent
     script = project / "compare.py"
     with TemporaryDirectory() as scratch, chdir(scratch):
-        with patch.object(sys, "path", [str(project), *sys.path]), \
+        with patch.object(sys, "path", [str(project.parent), str(project), *sys.path]), \
              patch.object(sys, "argv", [str(script), "audit"]):
             runpy.run_path(str(script), run_name="__main__")
         outcome = json.loads(Path("audit.json").read_text())

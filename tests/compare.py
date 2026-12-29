@@ -3,7 +3,10 @@ from types import SimpleNamespace as NS
 from threading import Event
 import os,sys,subprocess,tempfile,shutil,gzip,csv,time,json
 from unittest.mock import patch
-import verify
+if __package__:
+    from . import verify
+else:
+    import verify
 
 cases=['empty','quotes','utf8','gzip','width','limit','separators','changed','abort','space','no-match','multiline','parts','exact','512','preview','mismatch']
 tasks=['plain','compressed','split','rejects']
@@ -163,10 +166,10 @@ else:
     builds=['candidate','original']
     Path('contract.json').write_text(json.dumps(contract(101)))
     for build in builds:
-        subprocess.run([sys.executable,'-B','compare.py',build],check=True)
-        subprocess.run([sys.executable,'-B','verify.py','contract.json',build+'.json'],check=True)
+        subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('compare.py')),build],check=True)
+        subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('verify.py')),'contract.json',build+'.json'],check=True)
     for name in tasks:
         for i in range(6):
             for build in builds[::1 if i%2==0 else -1]:
-                sample=json.loads(subprocess.check_output([sys.executable,'-B','compare.py',build,name]))
+                sample=json.loads(subprocess.check_output([sys.executable,'-B',str(Path(__file__).with_name('compare.py')),build,name]))
                 print('trial',name,build,*sample,flush=True)

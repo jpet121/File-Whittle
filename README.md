@@ -30,9 +30,9 @@ Open `part-00001.csv` in the new `File Whittle-…` folder. You should see only 
 
 Open the extracted source folder in a coding assistant that can run local commands. Try this prompt.
 
-> Read ASSISTANT.md in this folder. Run the sample export with Python. Verify the two output rows and show me where you saved the file. Use only the sample data.
+> Read docs/ASSISTANT.md in this folder. Run the sample export with Python. Verify the two output rows and show me where you saved the file. Use only the sample data.
 
-The [assistant guide](ASSISTANT.md) also explains how to launch the desktop app. A chat-only model cannot access a local folder by its path alone.
+The [assistant guide](docs/ASSISTANT.md) also explains how to launch the desktop app. A chat-only model cannot access a local folder by its path alone.
 
 ## Run from source
 
@@ -43,7 +43,7 @@ Use Python 3.12 or later with Tk. Open a terminal in the source folder.
 | Linux | `python3 -B file_whittle.py` |
 | Windows | `python -B file_whittle.py` |
 
-For a check without a desktop, run `python3 -I -B audit_test.py` on Linux or `python -I -B audit_test.py` on Windows. Expect 26 passing checks.
+For a check without a desktop, run `python3 -I -B tests/audit_test.py` on Linux or `python -I -B tests/audit_test.py` on Windows. Expect 26 passing checks.
 
 ## Limits
 
@@ -51,4 +51,4 @@ Use UTF-8 files with headers. Filters are case-sensitive. Keep 64 MiB free beyon
 
 ## Help
 
-See the [quickstart](Quickstart.txt) for file limits, rejected rows and recovery. See [testing and builds](TESTING.md) for verification commands.
+See the [quickstart](docs/Quickstart.txt) for file limits, rejected rows and recovery. See [testing and builds](docs/TESTING.md) for verification commands.

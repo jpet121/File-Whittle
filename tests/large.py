@@ -2,7 +2,7 @@ from pathlib import Path
 import os, tempfile, hashlib, shutil, time, threading
 from types import SimpleNamespace as NS
 import engine as e
-from mem import peak
+from tests.mem import peak
 def digest(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 if os.name!='nt':

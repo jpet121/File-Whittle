@@ -5,7 +5,7 @@ from unittest.mock import patch
 import file_whittle as ui
 from ctypes import wintypes as W
 print("Non-interactive Windows test",sys.version,flush=True)
-for name in ("engine.py","file_whittle.py","build.cmd","Quickstart.txt","File Whittle-Windows-x64.zip"):
+for name in ("engine.py","file_whittle.py","scripts/build.cmd","docs/Quickstart.txt","File Whittle-Windows-x64.zip"):
     f=Path(name)
     print(hashlib.sha256(f.read_bytes()).hexdigest(),name,f.stat().st_size,flush=True)
 root=ui.tk.Tk()

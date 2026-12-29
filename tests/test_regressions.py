@@ -9,7 +9,7 @@ from unittest.mock import patch
 from types import SimpleNamespace
 import engine as e
 import file_whittle as ui
-from edges import load, wait
+from tests.edges import load, wait
 
 
 class Regression(unittest.TestCase):

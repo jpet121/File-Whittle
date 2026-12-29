@@ -22,7 +22,7 @@ If the assistant runs in a remote environment, the window may not appear on your
 Open the source folder. This example uses Python 3.12 or later and the standard library.
 It works without Tk. The packaged app alone does not include this example.
 
-> Read ASSISTANT.md in this folder. Run the sample export below with Python. Use only examples/inventory.csv. Report the output path and check both rows. Do not upload any files.
+> Read docs/ASSISTANT.md in this folder. Run the sample export below with Python. Use only examples/inventory.csv. Report the output path and check both rows. Do not upload any files.
 
 Run this Python snippet from the repository root. It checks the expected result before writing.
 

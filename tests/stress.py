@@ -2,6 +2,8 @@ import csv,gzip,threading,tempfile,os,sys,subprocess,unittest,random,io,time
 from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import patch
+if sys.argv[1:] == ["child"]:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import engine as e
 
 def make(p,limit=10000,cols=(0,)):
