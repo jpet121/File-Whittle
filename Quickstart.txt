@@ -1,0 +1,28 @@
+File Whittle
+
+Extract the whole archive. On Windows choose Extract All.
+Keep _internal beside File Whittle. Open File Whittle (unsigned File Whittle.exe on Windows).
+
+1. Open a UTF-8 CSV or TSV with headers. Use .csv.gz or .tsv.gz for gzip.
+   Keep the original unchanged during both scans.
+2. Preview up to 20 rows and 100 characters per cell.
+   Click a highlighted column to omit it.
+3. Choose a filter column, even one you omit. Contains matches case-sensitive text.
+   Leave Contains blank for all valid rows. Leave Rows per file blank for one part.
+4. Choose Save in, then Check & export. Review counts and disk space.
+   Keep 64 MiB free beyond the data and filesystem overhead.
+   File Whittle rereads each file before publishing. Allow extra time on slow drives.
+   Keep other programs out of incomplete folders.
+5. Open the new File Whittle-… folder. Uncompressed parts include headers even without matches.
+   Import fields as text to prevent spreadsheet formulas.
+
+Stopping and recovery
+Cancel or close during a scan to stop work. Completed exports still show their location.
+Check rejected.txt for wrong column counts. Record 1 is the header.
+Fix quoting, gzip or encoding errors before retrying. If verification fails, check the destination.
+After a crash, inspect incomplete folders before deleting them.
+
+Limits
+Use up to 512 columns. Increase Rows per file if you exceed 10,000 parts.
+Each record allows 4,096 separators, including quoted separators.
+The 1,048,576-character limit counts decoded fields, separators and one character for a final line ending.

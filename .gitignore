@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+env/
+build/
+dist/
+*.spec
+pyicache/
+tmp/
+File Whittle-*/
+Test folder */
+*.zip
+*.tar.gz
+..json
