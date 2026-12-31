@@ -8,6 +8,21 @@ Filter the date column for `2026-03`, keep the columns you need and split the re
 
 Use File Whittle when you need a few columns or rows from a file too large for your spreadsheet. A year of orders can overwhelm a spreadsheet before you can select a single month.
 
+## Large CSV benchmarks
+
+Both machines split a **100 GiB CSV** into eight files and verified the output while using **under 27 MiB of peak process memory**. All rows were preserved, and every output file matched its expected SHA-256 checksum.
+
+| Machine | CSV size | Processing time | Peak process memory |
+|---|---:|---:|---:|
+| Dell Precision 7560 · Linux | 50 GiB | 1m 59s | 19.47 MiB |
+| Dell Precision 7560 · Linux | 100 GiB | 4m 32s | 19.40 MiB |
+| Beelink · Windows 11 | 50 GiB | 8m 09s | 25.95 MiB |
+| Beelink · Windows 11 | 100 GiB | 25m 42s | 26.29 MiB |
+
+Processing time includes preview, preflight, export and built-in verification. It excludes generating the input and independently checking the hashes. Memory excludes the desktop interface and the operating system’s file cache.
+
+We ran each [benchmark](tests/large.py) once on File Whittle 1.0 RC1 using local storage and repeating 4 KiB rows. Other tests overlapped some runs. The machines used different hardware, so these timings cannot isolate the effect of the operating system.
+
 ## Quick start
 
 [Download File Whittle 1.0 for Linux or Windows x64](https://github.com/jpet121/File-Whittle/releases/latest). Extract the whole archive and keep `_internal` beside the app. The Windows executable is unsigned.
