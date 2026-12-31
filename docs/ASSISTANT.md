@@ -3,6 +3,12 @@
 Use a coding assistant that can open a local folder and run commands on your machine. A chat-only model cannot start desktop programs.
 File Whittle needs no AI service or API key. Review your assistant's data settings before granting access to private files.
 
+## Prepare the folder
+
+Packaged builds already contain the engine. For source builds, install Python 3.12 or later, x64 Rust and a native linker.
+Run `sh scripts/build-native.sh` on Linux or `scripts\build-native.cmd` on Windows from the extracted source folder.
+Keep the resulting library beside `rust_rows.py`. Both the sample export and the source app require it.
+
 ## Open the desktop app
 
 1. Extract the project or a packaged build. Give the assistant access to that folder.
@@ -19,7 +25,7 @@ If the assistant runs in a remote environment, the window may not appear on your
 
 ## Try a local export without a window
 
-Open the source folder. This example uses Python 3.12 or later and the standard library.
+Open the prepared source folder. The example uses Python and the compiled engine.
 It works without Tk. The packaged app alone does not include this example.
 
 > Read docs/ASSISTANT.md in this folder. Run the sample export below with Python. Use only examples/inventory.csv. Report the output path and check both rows. Do not upload any files.

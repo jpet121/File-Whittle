@@ -12,3 +12,9 @@ Test folder */
 *.zip
 *.tar.gz
 ..json
+
+*.dll
+*.dll.lib
+*.dll.exp
+*.so
+*.pdb

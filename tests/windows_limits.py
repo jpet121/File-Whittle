@@ -49,19 +49,27 @@ with tempfile.TemporaryDirectory(dir='.') as t:
     source=hashlib.sha256(p.read_bytes()).hexdigest()
     j=SimpleNamespace(source=e.preview(p,stop),columns=(0,),term='',limit=1000000,dest=d)
     a=e.scan(j,stop,[0])
-    actual=e.Batch.flush
-    def locked(batch,rejected=False):
-        if not batch.part or batch.size:
-            return actual(batch,rejected)
-        with open(batch.part.name,'r+b') as other:
-            msvcrt.locking(other.fileno(),msvcrt.LK_NBLCK,1024)
-            print('Locked first 1024 bytes on another handle')
-            try:return actual(batch,rejected)
-            finally:msvcrt.locking(other.fileno(),msvcrt.LK_UNLCK,1024)
-    with patch.object(e.Batch,'flush',locked):
+    # The header can remain in Python's buffer after Batch.flush. Hold the
+    # lock across the native payload and the actual write to the OS.
+    actual = e.Batch.write
+    attempts = []
+    def locked(batch, payload, rejected=False):
+        if not batch.part or rejected or len(payload) < 1024:
+            return actual(batch, payload, rejected)
+        with open(batch.part.name, 'r+b') as other:
+            msvcrt.locking(other.fileno(), msvcrt.LK_NBLCK, 1024)
+            attempts.append(len(payload))
+            print('Locked first 1024 bytes during payload of', len(payload), 'bytes')
+            try:
+                actual(batch, payload, rejected)
+                batch.part.flush()
+            finally:
+                msvcrt.locking(other.fileno(), msvcrt.LK_UNLCK, 1024)
+    with patch.object(e.Batch, 'write', locked):
         try:e.export(j,a,stop,[0])
         except OSError as exc:print('PASS Windows write refused',exc)
         else:raise AssertionError
+    assert attempts
     assert not list(d.glob('File Whittle*'))
     out=e.export(j,a,stop,[0])
     assert (out/'part-00001.csv').read_bytes()==b'h\r\n'+b'0123456789\r\n'*150000

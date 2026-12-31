@@ -99,7 +99,7 @@ class Stress(unittest.TestCase):
         assert list(self.root.iterdir())==[self.p]
     def test_rename_denied(self):
         j=make(self.p)
-        with patch.object(Path,'rename',side_effect=PermissionError),self.assertRaises(PermissionError):
+        with patch.object(e,'_publish',side_effect=PermissionError),self.assertRaises(PermissionError):
             publish(j)
         assert list(self.root.iterdir())==[self.p]
     def test_fuzz(self):

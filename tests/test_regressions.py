@@ -1,3 +1,4 @@
+import gc
 """Release regression tests. Requires Tk and a display."""
 import csv
 import io
@@ -13,6 +14,27 @@ from tests.edges import load, wait
 
 
 class Regression(unittest.TestCase):
+    def test_cancel_after_destination_check(self):
+        job = self.job(b'a\n1\n')
+        estimate = e.scan(job, self.stop, [0])
+        original = Path.is_symlink
+
+        def cancel(path):
+            if path.parent == self.root and path.name.startswith('File Whittle-'):
+                self.stop.set()
+            return original(path)
+
+        with patch.object(Path, 'is_symlink', cancel), self.assertRaises(e.Cancelled):
+            e.export(job, estimate, self.stop, [0])
+        self.assertEqual(list(self.root.iterdir()), [self.p])
+
+    def test_stale_preview_before_read(self):
+        job = self.job(b'a\n1\n')
+        self.p.write_bytes(b'a\n100\n')
+        with patch.object(e, 'records') as reader, self.assertRaisesRegex(ValueError, 'Input changed'):
+            e.scan(job, self.stop, [0])
+        reader.assert_not_called()
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir='.')
         self.addCleanup(tmp.cleanup)
@@ -106,6 +128,8 @@ class Regression(unittest.TestCase):
                     try:alive=root.winfo_exists()
                     except ui.tk.TclError:alive=False
                     self.assertFalse(alive)
+                    del app, root
+                    gc.collect()  # Release Tk references on the test GUI thread.
 
     def test_already_published(self):
         root=ui.tk.Tk()

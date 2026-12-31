@@ -6,7 +6,8 @@ Keep _internal beside File Whittle. Open File Whittle (unsigned File Whittle.exe
 1. Open a UTF-8 CSV or TSV with headers. Use .csv.gz or .tsv.gz for gzip.
    Keep the original unchanged during both scans.
 2. Preview up to 20 rows and 100 characters per cell.
-   Click a highlighted column to omit it.
+   All columns start selected. Click a highlighted column to omit it. Check Full column name for the active
+   list or filter column. Scroll horizontally to inspect long names.
 3. Choose a filter column, even one you omit. Contains matches case-sensitive text.
    Leave Contains blank for all valid rows. Leave Rows per file blank for one part.
 4. Choose Save in, then Check & export. Review counts and disk space.
@@ -20,7 +21,10 @@ Stopping and recovery
 Cancel or close during a scan to stop work. Completed exports still show their location.
 Check rejected.txt for wrong column counts. Record 1 is the header.
 Fix quoting, gzip or encoding errors before retrying. If verification fails, check the destination.
-After a crash, inspect incomplete folders before deleting them.
+On Linux drives without atomic no-replace rename, File Whittle uses hard links.
+Wait for confirmation before opening a folder. An INCOMPLETE file means the
+export is unfinished. If cleanup fails after a successful export, do not edit
+the temporary files. They may still be linked to the finished files. After a crash, inspect incomplete folders before deleting them.
 
 Limits
 Use up to 512 columns. Increase Rows per file if you exceed 10,000 parts.
